@@ -1,0 +1,80 @@
+.interactive-canvas-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-color: #f1f5f9;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+}
+
+.canvas-asset-wrapper {
+    position: absolute;
+    cursor: move;
+    user-select: none;
+    border: 2px dashed transparent;
+    transition: border-color var(--transition-fast);
+}
+
+.canvas-asset-wrapper.is-selected {
+    border-color: var(--primary-color);
+    z-index: 10;
+}
+
+.canvas-asset-wrapper.is-dragging {
+    z-index: 20;
+}
+
+.canvas-asset {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none; /* Let events pass through to the wrapper */
+}
+
+.resize-handle {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background-color: white;
+    border: 2px solid var(--primary-color);
+    border-radius: 50%;
+    display: none;
+}
+.canvas-asset-wrapper.is-selected .resize-handle {
+    display: block;
+}
+
+.resize-handle.bottom-right {
+    bottom: -6px;
+    right: -6px;
+    cursor: se-resize;
+}
+
+.rotate-handle {
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 16px;
+    background-color: white;
+    border: 2px solid var(--primary-color);
+    border-radius: 50%;
+    cursor: alias;
+    display: none;
+}
+.canvas-asset-wrapper.is-selected .rotate-handle {
+    display: block;
+}
+.canvas-asset-wrapper.is-selected .rotate-handle::before {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 10px;
+    background-color: var(--primary-color);
+}

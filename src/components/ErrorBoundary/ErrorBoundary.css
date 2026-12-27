@@ -1,0 +1,37 @@
+.error-boundary {
+  margin: 2rem auto;
+  padding: 1.5rem;
+  max-width: 800px;
+  border: 1px solid var(--error-color);
+  background-color: #fed7d7;
+  color: #c53030;
+  border-radius: var(--border-radius);
+  text-align: center;
+}
+
+.error-boundary h2 {
+  color: var(--error-color);
+  margin-bottom: 0.5rem;
+  border: none;
+  padding: 0;
+}
+
+.error-boundary details {
+  margin-top: 1rem;
+  text-align: left;
+  background-color: #f1f1f1;
+  padding: 1rem;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+}
+
+.error-boundary summary {
+  font-weight: 600;
+}
+
+.error-boundary code {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+  word-break: break-all;
+}

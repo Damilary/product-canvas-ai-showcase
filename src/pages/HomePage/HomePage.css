@@ -1,0 +1,378 @@
+/* HomePage.css */
+
+.workspace-home-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-height: calc(100vh - var(--header-height, 72px));
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 2.5rem;
+  box-sizing: border-box;
+  position: relative;
+  transition: all var(--transition-med);
+}
+
+/* --- Welcome Hero Section --- */
+.welcome-hero-section {
+  text-align: center;
+  margin-bottom: 2.25rem;
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+.welcome-kicker-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-light-color, #71717a);
+}
+
+.welcome-status-indicator {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--primary-color, #2563eb);
+}
+
+.welcome-kicker-text {
+  letter-spacing: 0.01em;
+}
+
+.welcome-greeting-text {
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  margin: 0 0 0.5rem;
+  color: var(--text-color, #09090b);
+  text-wrap: balance;
+}
+
+[data-theme='dark'] .welcome-greeting-text {
+  color: #ffffff;
+}
+
+.welcome-subtitle-text {
+  font-size: 1.15rem;
+  color: var(--text-light-color, #71717a);
+  font-weight: 400;
+  margin: 0;
+  text-wrap: balance;
+}
+
+/* Validation notice */
+.home-inline-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto 1.5rem;
+  padding: 0.75rem 1rem;
+  background: rgba(220, 38, 38, 0.08);
+  border: 1px solid rgba(220, 38, 38, 0.25);
+  border-radius: 8px;
+  color: var(--error-color, #dc2626);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* --- Template Cards Grid --- */
+.template-cards-section {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  width: 100%;
+  margin-bottom: 2.5rem;
+  animation: fadeInUp 0.6s ease-out 0.05s forwards;
+}
+
+.template-card {
+  background-color: var(--panel-background, #ffffff);
+  border: 1px solid var(--border-color, #e4e4e7);
+  border-radius: 12px;
+  padding: 1.5rem;
+  cursor: pointer;
+  text-align: left;
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  outline: none;
+}
+
+.template-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary-color, #2563eb);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.04);
+}
+
+.template-card:focus-visible {
+  border-color: var(--primary-color, #2563eb);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+.card-icon-container {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(37, 99, 235, 0.06);
+  color: var(--primary-color, #2563eb);
+  margin-bottom: 1rem;
+}
+
+[data-theme='dark'] .card-icon-container {
+  background-color: rgba(37, 99, 235, 0.15);
+}
+
+.card-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-color, #09090b);
+  margin: 0 0 0.35rem;
+}
+
+.card-description {
+  font-size: 0.85rem;
+  color: var(--text-light-color, #71717a);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* --- Central Prompt Bar --- */
+.central-prompt-input-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: auto;
+}
+
+.attached-file-preview-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--panel-background, #ffffff);
+  border: 1px solid var(--border-color, #e4e4e7);
+  border-radius: 8px;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.attached-file-preview-card img {
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.attached-file-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.file-name-text {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-color, #09090b);
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-size-text {
+  font-size: 0.7rem;
+  color: var(--text-light-color, #71717a);
+}
+
+.remove-attached-btn {
+  background: none;
+  border: none;
+  color: var(--text-light-color, #71717a);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color var(--transition-fast);
+}
+
+.remove-attached-btn:hover {
+  color: var(--error-color, #dc2626);
+}
+
+.prompt-pill-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  background: var(--panel-background, #ffffff);
+  border: 1px solid var(--border-color, #e4e4e7);
+  border-radius: 14px;
+  padding: 0.5rem 0.75rem;
+  box-sizing: border-box;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.prompt-pill-bar:focus-within {
+  border-color: var(--primary-color, #2563eb);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.08);
+}
+
+.prompt-attach-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-light-color, #71717a);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.prompt-attach-btn:hover {
+  color: var(--text-color, #09090b);
+  background-color: rgba(0, 0, 0, 0.04);
+}
+
+.prompt-textarea-field {
+  flex-grow: 1;
+  border: none;
+  background: transparent;
+  color: var(--text-color, #09090b);
+  font-family: inherit;
+  font-size: 0.95rem;
+  outline: none;
+  resize: none;
+  line-height: 1.4;
+  padding: 4px 0;
+}
+
+.inline-model-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-color, #e4e4e7);
+  background: var(--background-start-color, #fafafa);
+  color: var(--text-light-color, #71717a);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.inline-model-btn:hover {
+  border-color: var(--primary-color, #2563eb);
+  color: var(--primary-color, #2563eb);
+}
+
+.inline-model-btn.pro-active {
+  background: rgba(37, 99, 235, 0.08);
+  border-color: rgba(37, 99, 235, 0.3);
+  color: var(--primary-color, #2563eb);
+}
+
+.prompt-submit-btn {
+  background: var(--primary-color, #2563eb);
+  color: #ffffff;
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), opacity var(--transition-fast);
+}
+
+.prompt-submit-btn:hover:not(:disabled) {
+  background: var(--primary-hover-color, #1d4ed8);
+}
+
+.prompt-submit-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.prompt-disclaimer-text {
+  font-size: 0.75rem;
+  color: var(--text-light-color, #71717a);
+  margin: 0;
+}
+
+/* Drag overlay */
+.drag-drop-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  border-radius: 16px;
+}
+
+[data-theme='dark'] .drag-drop-overlay {
+  background: rgba(18, 18, 20, 0.95);
+}
+
+.drag-drop-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 3rem;
+  border: 2px dashed var(--primary-color, #2563eb);
+  border-radius: 14px;
+}
+
+/* Dark theme overrides */
+[data-theme='dark'] .template-card,
+[data-theme='dark'] .prompt-pill-bar,
+[data-theme='dark'] .attached-file-preview-card {
+  background: #161618;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme='dark'] .template-card:hover {
+  border-color: #3b82f6;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme='dark'] .card-title,
+[data-theme='dark'] .prompt-textarea-field,
+[data-theme='dark'] .file-name-text {
+  color: #edeeef;
+}
+
+[data-theme='dark'] .inline-model-btn {
+  background: #1a1a1d;
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #a1a1aa;
+}
+
+@media (max-width: 640px) {
+  .welcome-greeting-text {
+    font-size: 2.2rem;
+  }
+  .template-cards-section {
+    grid-template-columns: 1fr;
+  }
+}

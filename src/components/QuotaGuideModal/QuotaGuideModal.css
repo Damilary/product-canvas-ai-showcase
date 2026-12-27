@@ -1,0 +1,132 @@
+
+.quota-modal {
+    max-width: 750px;
+    width: 100%;
+    flex-direction: column;
+    padding: 0;
+}
+
+.quota-header {
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.quota-header h2 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.quota-body {
+    padding: 2rem;
+    overflow-y: auto;
+}
+
+.quota-intro {
+    font-size: 1rem;
+    color: var(--text-light-color);
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+/* Comparison Table */
+.tier-comparison-table {
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+}
+
+.table-header {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1.5fr;
+    background-color: #f8f9fa;
+    font-weight: 700;
+    border-bottom: 1px solid var(--border-color);
+}
+
+[data-theme='dark'] .table-header {
+    background-color: #1e293b;
+}
+
+.table-row {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1.5fr;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.table-row:last-child {
+    border-bottom: none;
+}
+
+.col-feature, .col-standard, .col-pro {
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+}
+
+.col-feature {
+    background-color: #fcfdff;
+    font-weight: 600;
+    color: var(--text-light-color);
+    border-right: 1px solid var(--border-color);
+}
+
+[data-theme='dark'] .col-feature {
+    background-color: rgba(255,255,255,0.02);
+}
+
+.col-standard {
+    border-right: 1px solid var(--border-color);
+    color: var(--text-color);
+}
+
+.col-pro {
+    color: var(--text-color);
+}
+
+/* Explanatory Sections */
+.quota-explanation h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    margin-top: 1.5rem;
+    color: var(--text-color);
+}
+
+.quota-explanation p {
+    font-size: 0.95rem;
+    color: var(--text-light-color);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.quota-explanation ul {
+    list-style-type: disc;
+    padding-left: 1.5rem;
+    color: var(--text-light-color);
+    margin-bottom: 1rem;
+}
+
+.quota-explanation li {
+    margin-bottom: 0.5rem;
+    line-height: 1.5;
+}
+
+.quota-explanation strong {
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+/* Responsive Table */
+@media (max-width: 600px) {
+    .tier-comparison-table {
+        font-size: 0.85rem;
+    }
+    .col-feature, .col-standard, .col-pro {
+        padding: 0.75rem 0.5rem;
+    }
+}

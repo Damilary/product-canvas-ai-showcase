@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "target": "ESNext",
+    "allowJs": true,
+    "resolveJsonModule": true,
+    "moduleDetection": "force",
+    "isolatedModules": true,
+
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "checkJs": true,
+
+    "moduleResolution": "bundler",
+    "module": "ESNext",
+    "noEmit": true,
+
+    "jsx": "react-jsx"
+  },
+  "include": ["src", "index.tsx", "server.ts", "vite.config.ts"],
+  "exclude": ["node_modules", "dist", "**/*.test.ts"]
+}

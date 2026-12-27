@@ -1,0 +1,22 @@
+{
+  "collections": [
+    {
+      "name": "users",
+      "documentId": "uid",
+      "fields": [
+        { "name": "uid", "type": "string" },
+        { "name": "email", "type": "string" },
+        { "name": "displayName", "type": "string" },
+        { "name": "photoURL", "type": "string" },
+        { "name": "subscriptionTier", "type": "string", "description": "e.g., free, pro, enterprise" },
+        { "name": "tokens", "type": "number" },
+        { "name": "createdAt", "type": "timestamp" },
+        { "name": "updatedAt", "type": "timestamp" }
+      ],
+      "rules": [
+        { "action": "read", "condition": "request.auth != null && request.auth.uid == uid" },
+        { "action": "write", "condition": "request.auth != null && request.auth.uid == uid" }
+      ]
+    }
+  ]
+}

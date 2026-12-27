@@ -1,0 +1,219 @@
+/* --- Fullscreen Masking Editor Container --- */
+.masking-canvas-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #111827; /* Solid dark background for grid layout */
+    z-index: 2000;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* All direct children are placed in the same grid cell to create layers */
+.masking-canvas-header,
+.canvas-wrapper,
+.masking-canvas-toolbar,
+.pan-helper-text {
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+}
+
+
+/* --- Header Bar --- */
+.masking-canvas-header {
+    align-self: start;
+    width: 100%;
+    z-index: 2; /* UI Layer */
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.4), transparent);
+}
+.masking-canvas-header h3 {
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+}
+.header-actions button {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    background-color: rgba(255,255,255,0.1);
+    color: white;
+}
+.header-actions button:hover:not(:disabled) {
+    background-color: rgba(255,255,255,0.2);
+    transform: translateY(-1px);
+}
+.header-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+.header-actions .apply-btn {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    margin-left: 0.75rem;
+}
+.header-actions .apply-btn:hover:not(:disabled) {
+    background-color: var(--primary-hover-color);
+}
+
+
+/* --- Main Canvas Area --- */
+.canvas-wrapper {
+    z-index: 1; /* Canvas Layer */
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    cursor: none; /* Hide default cursor for custom preview */
+    position: relative;
+}
+.canvas-wrapper.is-panning {
+    cursor: grab;
+}
+.canvas-wrapper.is-panning:active {
+    cursor: grabbing;
+}
+
+.canvas-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    user-select: none;
+}
+.canvas-content img,
+.canvas-content canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+/* --- Brush Preview --- */
+.brush-preview-cursor {
+    position: fixed; /* Changed to fixed to match viewport coordinates from clientX/Y */
+    border-radius: 50%;
+    border: 1px solid white;
+    background-color: rgba(255, 255, 255, 0.3);
+    pointer-events: none;
+    user-select: none;
+    z-index: 3000;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 1px black;
+}
+.brush-preview-cursor.eraser {
+    background-color: rgba(255, 0, 0, 0.3);
+    border-color: rgba(255,0,0,0.8);
+}
+
+
+/* --- Toolbar --- */
+.masking-canvas-toolbar {
+    align-self: end;
+    justify-self: center;
+    z-index: 2; /* UI Layer */
+    margin-bottom: 1.5rem;
+    background-color: rgba(30, 41, 59, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--border-radius);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    padding: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: white;
+}
+.toolbar-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0 0.75rem;
+}
+.toolbar-divider {
+    width: 1px;
+    height: 32px;
+    background-color: rgba(255, 255, 255, 0.15);
+}
+.toolbar-btn {
+    background-color: transparent;
+    border: 1px solid transparent;
+    width: 40px;
+    height: 40px;
+    border-radius: 9px;
+    cursor: pointer;
+    color: #e2e8f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all var(--transition-fast);
+}
+.toolbar-btn:hover:not(.active) {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+.toolbar-btn.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+.toolbar-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+.toolbar-btn svg {
+    width: 22px;
+    height: 22px;
+}
+.toolbar-slider-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 150px;
+}
+.toolbar-slider-group label {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    font-weight: 500;
+}
+.toolbar-slider-group input[type="range"] {
+    margin: 0;
+    height: 4px;
+}
+.toolbar-slider-group input[type="range"]::-webkit-slider-thumb {
+    width: 14px;
+    height: 14px;
+}
+
+/* --- Helper Text --- */
+.pan-helper-text {
+    align-self: end;
+    justify-self: center;
+    z-index: 2; /* UI Layer */
+    margin-bottom: calc(1.5rem + 80px); /* Position above toolbar */
+    background-color: rgba(17,24,39,0.8);
+    color: white;
+    padding: 0.4rem 0.8rem;
+    border-radius: 99px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease-out;
+}
+.pan-helper-text.visible {
+    opacity: 1;
+    visibility: visible;
+}
