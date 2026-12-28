@@ -26,8 +26,8 @@ npm run build
 
 The pricing screen is a preview. Billing is not connected.
 
-## About this repository
+## Workspaces & license
 
-I put this source snapshot together so you can see how the editor and batch workflows fit together. Start at `/main-editor` for individual images or `/batch` for a catalog. `/batch-remove` is the batch object-removal workspace.
+Start at `/main-editor` for individual images, `/batch` for catalog generation, or `/batch-remove` for batch object removal.
 
-The project source is available for inspection under [LICENSE](LICENSE). It is not open source. See [NOTICE](NOTICE) for third-party dependency terms.
+All rights reserved. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
