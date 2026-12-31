@@ -1,6 +1,6 @@
 # Product Canvas AI
 
-I built Product Canvas AI to make product images without setting up a new shoot for every variation. It's AI product-imagery generation and batch creative studio software. I use the editor to work on one image at a time and Batch Studio when I need to apply a setup across a catalog.
+I built Product Canvas AI because producing consistent product shots across multiple angles, backgrounds, and catalog variations meant setting up a new shoot or repeating manual prompts for every item. It is AI product-imagery generation and batch creative studio software: I use the editor for single images and Batch Studio when I need to apply one setup across an entire catalog.
 
 Project history and batch state live in the browser. AI operations send the inputs they need to Gemini through the app server. The Gemini key stays on the server.
 
@@ -30,4 +30,4 @@ The pricing screen is a preview. Billing is not connected.
 
 Start at `/main-editor` for individual images, `/batch` for catalog generation, or `/batch-remove` for batch object removal.
 
-All rights reserved. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+Built by Abdulrahman Damilare Jimoh ([Veloce Creative](https://github.com/veloce-creative)). All rights reserved. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
